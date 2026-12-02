@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Продукти - СТИЛПРЕС М</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:insert="~{fragments/navbar :: navbar}"></div>
+
+<section class="gallery-section" id="gallery">
+    <p class="title">ГАЛЕРИЯ</p>
+    <p class="section-subtitle">Посочете снимка, за да научите повече за съответната процедура.</p>
+
+    <div class="gallery-grid">
+
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img alt="Маникюр 1" th:src="@{/images/1.jpg}">
+                </div>
+                <div class="flip-card-back">
+                    <h3>3D Релефен дизайн</h3>
+                    <p>Уникален матов маникюр в шоколадови тонове с прецизно изработена релефна роза.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img alt="Маникюр 2" th:src="@{/images/2.jpg}">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Инкрустация с камъни</h3>
+                    <p>Изискан млечнобял маникюр, богат на детайли и бляскави кристали за специален повод.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img alt="Маникюр 3" th:src="@{/images/3.jpg}">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Модерен Френски</h3>
+                    <p>Блестяща каучукова база с чиста бяла усмивка и нежен преливащ брокат.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img alt="Маникюр 4" th:src="@{/images/4.jpg}">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Салонен Арт</h3>
+                    <p>Топли есенни цветове, съчетани с фино изрисувано есенно листо на ръка.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img alt="Маникюр 5" th:src="@{/images/5.jpg}">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Неонов градиент</h3>
+                    <p>Свеж летен дизайн в наситено розово с абстрактни неонови преливания.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img alt="Маникюр 6" th:src="@{/images/6.jpg}">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Акрилна скулптура</h3>
+                    <p>Впечатляващ дизайн с обемни 3D червени рози и детайлни зелени листа върху чиста основа.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img alt="Маникюр 7" th:src="@{/images/7.jpg}">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Екстравагантно изграждане</h3>
+                    <p>Дълга и остра форма „Стилето“, заздравена с гел и декорирана с фини кристали.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img alt="Маникюр 8" th:src="@{/images/8.jpg}">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Тематичен дизайн</h3>
+                    <p>Мистично матово черно в комбинация с детайлно и реалистично изрисувано око.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img alt="Маникюр 9" th:src="@{/images/9.jpg}">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Празничен уют</h3>
+                    <p>Коледно вдъхновение с наситено червено, зимни детайли и ръчно нарисувано еленче Рудолф.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img alt="Маникюр 10" th:src="@{/images/10.jpg}">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Готическа визия</h3>
+                    <p>Стилен френски маникюр, преобразен за Хелоуин с блестящи 3D паяци.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+
+<script th:src="@{/js/script.js}"></script>
+</body>
+</html>

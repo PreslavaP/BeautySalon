@@ -13,14 +13,14 @@
 <body>
 <div id="intro-screen">
     <div class="intro-content">
-        <img alt="Stilpres M" class="intro-logo-img" src="" th:src="@{/images/Logos/logo-text1.png}">
+        <img alt="Stilpres M" class="intro-logo-img" th:src="@{/images/Logos/logo-text1.png}">
     </div>
 </div>
 <div th:insert="~{fragments/navbar :: navbar}"></div>
 
 <section class="hero-section" id="home">
     <video autoplay class="hero-video" loop muted playsinline>
-        <source src="/videos/hero.mp4" type="video/mp4">
+        <source th:src="@{/videos/hero.mp4}" type="video/mp4">
         Вашият браузър не поддържа видео.
     </video>
 
@@ -29,13 +29,16 @@
     </div>
 </section>
 
+<div class="about-head js-about-head">
+    <h2 class="title">НАШАТА ИСТОРИЯ</h2>
+</div>
+
 <section class="about-section" id="about">
     <div class="about-container">
         <div class="about-image">
-            <img alt="Стелиана Петрова" src="" th:src="@{/images/Steliana.png}">
+            <img alt="Стелиана Петрова" th:src="@{/images/Steliana.png}">
         </div>
         <div class="about-text">
-            <h2 class="title">НАШАТА ИСТОРИЯ</h2>
             <p>Нека Ви се представя - казвам се Стелиана Петрова, водещ основател и специалист в СТИЛПРЕС М.</p>
             <br>
             <p>Зад екипа на СТИЛПРЕС М стои дългогодишен професионален опит, изграден върху знания, прецизност и
@@ -43,34 +46,6 @@
                 внимание към всеки детайл.</p>
             <br>
             <p>СТИЛПРЕС М е Вашето място за стил, естетика и гарантиран резултат!</p>
-        </div>
-
-    </div>
-</section>
-
-<section class="services-section" id="services">
-    <h2 class="title">КАКВО ПРЕДЛАГАМЕ</h2>
-    <p class="section-subtitle">Професионални процедури, съобразени с твоите нужди</p>
-    <div class="services-grid">
-        <div class="service-card">
-            <i class="fa-solid fa-hand-sparkles"></i>
-            <h3>Комбиниран / Апаратен маникюр с гел лак</h3>
-            <p>Прецизно почистване и дълготрайно покритие с богат избор от цветове.</p>
-        </div>
-        <div class="service-card">
-            <i class="fa-solid fa-shield-halved"></i>
-            <h3>Маникюр с укрепване</h3>
-            <p>Укрепване с каучукова база и гел лак за максимална здравина.</p>
-        </div>
-        <div class="service-card">
-            <i class="fa-solid fa-gem"></i>
-            <h3>Ноктопластика / Поддръжка</h3>
-            <p>Изграждане и поддръжка с гел, акригел или акрил върху естествен нокът.</p>
-        </div>
-        <div class="service-card">
-            <i class="fa-solid fa-palette"></i>
-            <h3>Вграден дизайн и декорации</h3>
-            <p>Френски, омбре, детайлна рисунка, бърз салонен дизайн, камъни и релефна декорация.</p>
         </div>
     </div>
 </section>
@@ -177,136 +152,8 @@
             </tbody>
         </table>
         <p style="text-align: center; margin-top: 20px; font-size: 13px; color: #8c756c; font-style: italic;">
-            * Цените са изчислени по фиксиран курс 1 EUR = 1.95583 BGN. Услугите са строго индивидуални за всеки клиент!
+            - Цените са изчислени по фиксиран курс 1 EUR = 1.95583 BGN. Услугите са строго индивидуални за всеки клиент!
         </p>
-    </div>
-</section>
-<section class="gallery-section" id="gallery">
-    <p class="title">ГАЛЕРИЯ</p>
-    <p class="section-subtitle">Посочете снимка, за да научите повече за съответната процедура.</p>
-
-    <div class="gallery-grid">
-
-        <div class="flip-card">
-            <div class="flip-card-inner">
-                <div class="flip-card-front">
-                    <img alt="Маникюр 1" src="" th:src="@{/images/1.jpg}">
-                </div>
-                <div class="flip-card-back">
-                    <h3>3D Релефен дизайн</h3>
-                    <p>Уникален матов маникюр в шоколадови тонове с прецизно изработена релефна роза.</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="flip-card">
-            <div class="flip-card-inner">
-                <div class="flip-card-front">
-                    <img alt="Маникюр 2" src="" th:src="@{/images/2.jpg}">
-                </div>
-                <div class="flip-card-back">
-                    <h3>Инкрустация с камъни</h3>
-                    <p>Изискан млечнобял маникюр, богат на детайли и бляскави кристали за специален повод.</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="flip-card">
-            <div class="flip-card-inner">
-                <div class="flip-card-front">
-                    <img alt="Маникюр 3" src="" th:src="@{/images/3.jpg}">
-                </div>
-                <div class="flip-card-back">
-                    <h3>Модерен Френски</h3>
-                    <p>Блестяща каучукова база с чиста бяла усмивка и нежен преливащ брокат.</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="flip-card">
-            <div class="flip-card-inner">
-                <div class="flip-card-front">
-                    <img alt="Маникюр 4" src="" th:src="@{/images/4.jpg}">
-                </div>
-                <div class="flip-card-back">
-                    <h3>Салонен Арт</h3>
-                    <p>Топли есенни цветове, съчетани с фино изрисувано есенно листо на ръка.</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="flip-card">
-            <div class="flip-card-inner">
-                <div class="flip-card-front">
-                    <img alt="Маникюр 5" src="" th:src="@{/images/5.jpg}">
-                </div>
-                <div class="flip-card-back">
-                    <h3>Неонов градиент</h3>
-                    <p>Свеж летен дизайн в наситено розово с абстрактни неонови преливания.</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="flip-card">
-            <div class="flip-card-inner">
-                <div class="flip-card-front">
-                    <img alt="Маникюр 6" src="" th:src="@{/images/6.jpg}">
-                </div>
-                <div class="flip-card-back">
-                    <h3>Акрилна скулптура</h3>
-                    <p>Впечатляващ дизайн с обемни 3D червени рози и детайлни зелени листа върху чиста основа.</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="flip-card">
-            <div class="flip-card-inner">
-                <div class="flip-card-front">
-                    <img alt="Маникюр 7" src="" th:src="@{/images/7.jpg}">
-                </div>
-                <div class="flip-card-back">
-                    <h3>Екстравагантно изграждане</h3>
-                    <p>Дълга и остра форма „Стилето“, заздравена с гел и декорирана с фини кристали.</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="flip-card">
-            <div class="flip-card-inner">
-                <div class="flip-card-front">
-                    <img alt="Маникюр 8" src="" th:src="@{/images/8.jpg}">
-                </div>
-                <div class="flip-card-back">
-                    <h3>Тематичен дизайн</h3>
-                    <p>Мистично матово черно в комбинация с детайлно и реалистично изрисувано око.</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="flip-card">
-            <div class="flip-card-inner">
-                <div class="flip-card-front">
-                    <img alt="Маникюр 9" src="" th:src="@{/images/9.jpg}">
-                </div>
-                <div class="flip-card-back">
-                    <h3>Празничен уют</h3>
-                    <p>Коледно вдъхновение с наситено червено, зимни детайли и ръчно нарисувано еленче Рудолф.</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="flip-card">
-            <div class="flip-card-inner">
-                <div class="flip-card-front">
-                    <img alt="Маникюр 10" src="" th:src="@{/images/10.jpg}">
-                </div>
-                <div class="flip-card-back">
-                    <h3>Готическа визия</h3>
-                    <p>Стилен френски маникюр, преобразен за Хелоуин с блестящи 3D паяци.</p>
-                </div>
-            </div>
-        </div>
-
     </div>
 </section>
 
@@ -368,71 +215,71 @@
         <div class="partners-logos">
 
             <span class="partner-brand">
-                <img alt="Brand1" class="brand1-img" src="" th:src="@{/images/Brands/brand1.png}">
+                <img alt="Brand1" class="brand1-img" th:src="@{/images/Brands/brand1.png}">
             </span>
             <span class="partner-brand">
-                <img alt="Brand2" class="brand2-img" src="" th:src="@{/images/Brands/brand2.png}">
+                <img alt="Brand2" class="brand2-img" th:src="@{/images/Brands/brand2.png}">
             </span>
             <span class="partner-brand">
-                <img alt="Brand3" class="brand3-img" src="" th:src="@{/images/Brands/brand3.png}">
+                <img alt="Brand3" class="brand3-img" th:src="@{/images/Brands/brand3.png}">
             </span>
             <span class="partner-brand">
-                <img alt="Brand4" class="brand4-img" src="" th:src="@{/images/Brands/brand4.png}">
+                <img alt="Brand4" class="brand4-img" th:src="@{/images/Brands/brand4.png}">
             </span>
             <span class="partner-brand">
-                <img alt="Brand5" class="brand5-img" src="" th:src="@{/images/Brands/brand5.png}">
+                <img alt="Brand5" class="brand5-img" th:src="@{/images/Brands/brand5.png}">
             </span>
             <span class="partner-brand">
-                <img alt="Brand6" class="brand6-img" src="" th:src="@{/images/Brands/brand6.png}">
+                <img alt="Brand6" class="brand6-img" th:src="@{/images/Brands/brand6.png}">
             </span>
             <span class="partner-brand">
-                <img alt="Brand7" class="brand7-img" src="" th:src="@{/images/Brands/brand7.png}">
+                <img alt="Brand7" class="brand7-img" th:src="@{/images/Brands/brand7.png}">
             </span>
             <span class="partner-brand">
-                <img alt="Brand8" class="brand8-img" src="" th:src="@{/images/Brands/brand8.png}">
+                <img alt="Brand8" class="brand8-img" th:src="@{/images/Brands/brand8.png}">
             </span>
             <span class="partner-brand">
-                <img alt="Brand9" class="brand9-img" src="" th:src="@{/images/Brands/brand9.png}">
+                <img alt="Brand9" class="brand9-img" th:src="@{/images/Brands/brand9.png}">
             </span>
             <span class="partner-brand">
-                <img alt="Brand10" class="brand10-img" src="" th:src="@{/images/Brands/brand10.png}">
+                <img alt="Brand10" class="brand10-img" th:src="@{/images/Brands/brand10.png}">
             </span>
             <span class="partner-brand">
-                <img alt="Brand11" class="brand11-img" src="" th:src="@{/images/Brands/brand11.png}">
+                <img alt="Brand11" class="brand11-img" th:src="@{/images/Brands/brand11.png}">
             </span>
 
             <span class="partner-brand">
-                <img alt="Brand1" class="brand1-img" src="" th:src="@{/images/Brands/brand1.png}">
+                <img alt="Brand1" class="brand1-img" th:src="@{/images/Brands/brand1.png}">
             </span>
             <span class="partner-brand">
-                <img alt="Brand2" class="brand2-img" src="" th:src="@{/images/Brands/brand2.png}">
+                <img alt="Brand2" class="brand2-img" th:src="@{/images/Brands/brand2.png}">
             </span>
             <span class="partner-brand">
-                <img alt="Brand3" class="brand3-img" src="" th:src="@{/images/Brands/brand3.png}">
+                <img alt="Brand3" class="brand3-img" th:src="@{/images/Brands/brand3.png}">
             </span>
             <span class="partner-brand">
-                <img alt="Brand4" class="brand4-img" src="" th:src="@{/images/Brands/brand4.png}">
+                <img alt="Brand4" class="brand4-img" th:src="@{/images/Brands/brand4.png}">
             </span>
             <span class="partner-brand">
-                <img alt="Brand5" class="brand5-img" src="" th:src="@{/images/Brands/brand5.png}">
+                <img alt="Brand5" class="brand5-img" th:src="@{/images/Brands/brand5.png}">
             </span>
             <span class="partner-brand">
-                <img alt="Brand6" class="brand6-img" src="" th:src="@{/images/Brands/brand6.png}">
+                <img alt="Brand6" class="brand6-img" th:src="@{/images/Brands/brand6.png}">
             </span>
             <span class="partner-brand">
-                <img alt="Brand7" class="brand7-img" src="" th:src="@{/images/Brands/brand7.png}">
+                <img alt="Brand7" class="brand7-img" th:src="@{/images/Brands/brand7.png}">
             </span>
             <span class="partner-brand">
-                <img alt="Brand8" class="brand8-img" src="" th:src="@{/images/Brands/brand8.png}">
+                <img alt="Brand8" class="brand8-img" th:src="@{/images/Brands/brand8.png}">
             </span>
             <span class="partner-brand">
-                <img alt="Brand9" class="brand9-img" src="" th:src="@{/images/Brands/brand9.png}">
+                <img alt="Brand9" class="brand9-img" th:src="@{/images/Brands/brand9.png}">
             </span>
             <span class="partner-brand">
-                <img alt="Brand10" class="brand10-img" src="" th:src="@{/images/Brands/brand10.png}">
+                <img alt="Brand10" class="brand10-img" th:src="@{/images/Brands/brand10.png}">
             </span>
             <span class="partner-brand">
-                <img alt="Brand11" class="brand11-img" src="" th:src="@{/images/Brands/brand11.png}">
+                <img alt="Brand11" class="brand11-img" th:src="@{/images/Brands/brand11.png}">
             </span>
         </div>
     </div>

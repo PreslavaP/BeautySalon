@@ -1,5 +1,6 @@
 /* --- ЦЕНОРАЗПИС (PRICES) --- */
 .prices-section {
+    margin-top: 64px;
     height: 100vh;
     width: 100%;
     background-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), url('/images/background_prices.png');
@@ -9,22 +10,22 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 30px 5%;
+    padding: 40px 5% 30px;
     box-sizing: border-box;
     overflow: hidden;
 }
 
 .prices-section .title-prices-section {
-    color: #111111;
+    color: #ffffff;
     text-align: right;
-    font-family: 'Impact';
+    font-family: 'Impact', sans-serif;
     font-size: 32px;
     padding-right: 20px;
     margin: 5px 0;
 }
 
 .prices-section .section-subtitle {
-    color: #111111;
+    color: #ffffff;
     text-align: right;
     padding-right: 20px;
     margin: 5px 0;
@@ -71,9 +72,23 @@
     letter-spacing: 1px;
 }
 
-.price-table th:nth-child(1), .price-table td:nth-child(1) { width: 45%; text-align: left; }
-.price-table th:nth-child(2), .price-table td:nth-child(2) { width: 30%; text-align: left; }
-.price-table th:nth-child(3), .price-table td:nth-child(3) { width: 25%; text-align: center; }
+.price-table th:nth-child(1),
+.price-table td:nth-child(1) {
+    width: 45%;
+    text-align: left;
+}
+
+.price-table th:nth-child(2),
+.price-table td:nth-child(2) {
+    width: 30%;
+    text-align: left;
+}
+
+.price-table th:nth-child(3),
+.price-table td:nth-child(3) {
+    width: 25%;
+    text-align: center;
+}
 
 .price-table tbody {
     display: block;

@@ -1,3 +1,9 @@
+/* Плавна позиция при скрол до секциите, за да не ги закрива горната лента */
+section[id],
+div[id].about-head {
+    scroll-margin-top: 72px;
+}
+
 /* --- МОБИЛНА АДАПТАЦИЯ (САМО ТЕЛЕФОНИ И ТАБЛЕТИ) --- */
 
 @media (max-width: 992px) {
@@ -74,33 +80,6 @@
         transform: none;
     }
 
-    #nav-menu {
-        display: none;
-        flex-direction: column;
-        align-items: center;
-        gap: 12px;
-        position: fixed;
-        top: 58px;
-        left: 0;
-        width: 100%;
-        max-height: calc(100vh - 58px);
-        overflow-y: auto;
-        background: rgba(20, 20, 20, 0.97);
-        backdrop-filter: blur(10px);
-        padding: 20px 14px 28px;
-        box-sizing: border-box;
-        z-index: 9998;
-    }
-
-    #nav-menu.active {
-        display: flex;
-    }
-
-    #nav-menu > a {
-        padding: 8px 16px;
-        font-size: 1rem;
-    }
-
     .dots-btn {
         display: none !important;
     }
@@ -127,10 +106,56 @@
         display: flex;
     }
 
-    #nav-menu > a {
+    #nav-menu,
+    #nav-menu *,
+    .dropdown-content,
+    .dropdown-content * {
+        text-shadow: none !important;
+    }
+
+    #nav-menu > a,
+    .dropdown-content a {
         color: #111111 !important;
+        background: transparent !important;
+        border: 1px solid transparent !important;
+        border-radius: 6px;
+        box-shadow: none !important;
+        text-shadow: none !important;
         padding: 8px 16px;
         font-size: 1rem;
+        text-decoration: none;
+        -webkit-tap-highlight-color: transparent;
+        outline: none;
+        transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    #nav-menu > a:nth-child(-n+4),
+    #nav-menu > a:nth-child(-n+4):hover,
+    #nav-menu > a:nth-child(-n+4):focus,
+    #nav-menu > a:nth-child(-n+4):active {
+        box-shadow: none !important;
+        text-shadow: none !important;
+    }
+
+    #nav-menu > a:hover,
+    #nav-menu > a:focus,
+    #nav-menu > a:active,
+    .dropdown-content a:hover,
+    .dropdown-content a:focus,
+    .dropdown-content a:active {
+        color: #111111 !important;
+        background: rgba(0, 0, 0, 0.04) !important;
+        border-color: rgba(0, 0, 0, 0.16) !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+    }
+
+    #nav-menu a,
+    #nav-menu button {
+        box-shadow: none !important;
+        text-shadow: none !important;
+        -webkit-tap-highlight-color: transparent;
+        outline: none;
     }
 
     .dropdown-menu-container {
@@ -155,9 +180,7 @@
     }
 
     .dropdown-content a {
-        color: #111111 !important;
         padding: 8px 14px;
-        font-size: 1rem;
     }
 }
 
@@ -167,13 +190,18 @@
         transform: translateY(-50px);
     }
 
+    /* Hero на цял екран */
     .hero-section {
-        height: 82vh;
-        min-height: 480px;
+        width: 100%;
+        height: 100dvh;
+        min-height: 100dvh;
+        max-height: 100dvh;
         padding: 0;
+        box-sizing: border-box;
     }
 
     .hero-wrapper {
+        height: 100%;
         padding-bottom: 36px;
         box-sizing: border-box;
     }
@@ -183,35 +211,74 @@
         padding: 12px 26px;
     }
 
-    /* За нас */
+    /* За нас — пренареждане на една колона (първо текстът, под него снимката) */
+    .about-head {
+        margin-top: 28px;
+        padding: 0 16px;
+        box-sizing: border-box;
+    }
+
+    .about-head .title {
+        font-size: clamp(22px, 6.5vw, 30px);
+        letter-spacing: 0.22em;
+    }
+
+    .about-head.is-visible .title {
+        letter-spacing: 0.06em;
+    }
+
     .about-section {
+        height: auto;
         min-height: auto;
-        padding: 60px 0;
+        margin-top: 8px;
+        padding: 12px 0 0;
+        overflow: visible;
     }
 
     .about-container {
-        flex-direction: row;
-        gap: 28px;
-        width: 90%;
-    }
-
-    .about-image {
-        justify-content: center;
-    }
-
-    .about-image img {
-        width: 75%;
-        max-width: 260px;
-        border-radius: 12px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 24px;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        padding: 0 20px;
+        box-sizing: border-box;
     }
 
     .about-text {
-        padding: 0 6px;
+        width: 100%;
+        max-width: 100%;
+        align-self: stretch;
+        padding-bottom: 0;
         box-sizing: border-box;
     }
 
     .about-text p {
-        text-align: left;
+        text-align: justify;
+        font-size: 15px;
+        line-height: 1.6;
+        overflow-wrap: break-word;
+        word-break: normal;
+    }
+
+    .about-image {
+        width: 100%;
+        justify-content: center;
+        align-items: flex-end;
+        height: auto;
+    }
+
+    .about-image img {
+        display: block;
+        width: auto;
+        max-width: 82%;
+        height: auto;
+        max-height: 360px;
+        border-radius: 12px;
+        object-fit: contain;
+        object-position: bottom;
     }
 
     /* Услуги */
@@ -231,9 +298,10 @@
 
     /* Ценоразпис */
     .prices-section {
+        margin-top: 44px;
+        padding: 32px 10px 50px;
         height: auto;
         min-height: auto;
-        padding: 50px 10px;
         overflow: visible;
     }
 

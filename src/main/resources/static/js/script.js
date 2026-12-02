@@ -5,12 +5,16 @@ document.addEventListener("DOMContentLoaded", function() {
     setTimeout(function() {
         const introScreen = document.getElementById("intro-screen");
 
-        introScreen.style.opacity = '0';
+        if (introScreen) {
+            introScreen.style.opacity = '0';
 
-        setTimeout(function() {
-            introScreen.style.display = 'none';
+            setTimeout(function() {
+                introScreen.style.display = 'none';
+                document.body.classList.remove("loading");
+            }, 600);
+        } else {
             document.body.classList.remove("loading");
-        }, 600);
+        }
 
     }, 4000);
 });
@@ -19,7 +23,9 @@ document.addEventListener("DOMContentLoaded", function() {
 function toggleDropdown(event) {
     event.stopPropagation();
     const dropdown = document.getElementById("dropdownContent");
-    dropdown.classList.toggle("show");
+    if (dropdown) {
+        dropdown.classList.toggle("show");
+    }
 }
 
 window.addEventListener("click", function() {
@@ -27,6 +33,46 @@ window.addEventListener("click", function() {
     if (dropdown && dropdown.classList.contains("show")) {
         dropdown.classList.remove("show");
     }
+});
+
+/* --- Затваряне на мобилното меню при избор на връзка --- */
+document.addEventListener("DOMContentLoaded", function () {
+    const navMenu = document.getElementById("nav-menu");
+    const hamburger = document.querySelector(".hamburger");
+
+    if (!navMenu) return;
+
+    navMenu.addEventListener("click", function (event) {
+        const link = event.target.closest("a");
+        if (!link) return;
+
+        const href = link.getAttribute("href");
+        if (!href || href === "#") return;
+
+        const hashIndex = href.indexOf("#");
+        if (hashIndex !== -1) {
+            const targetId = href.slice(hashIndex + 1);
+            const targetEl = document.getElementById(targetId);
+
+            navMenu.classList.remove("active");
+            if (hamburger) {
+                hamburger.classList.remove("active");
+            }
+
+            if (targetEl) {
+                event.preventDefault();
+                setTimeout(() => {
+                    targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+                }, 120);
+            }
+            return;
+        }
+
+        navMenu.classList.remove("active");
+        if (hamburger) {
+            hamburger.classList.remove("active");
+        }
+    });
 });
 
 /* --- Функционалност за Search бутона --- */
@@ -107,125 +153,127 @@ function normalizePath(path) {
     return path.replace(/\.html$/, "").replace(/\/+$/, "") || "/";
 }
 
-searchInput.addEventListener("input", function () {
-    const query = searchInput.value.toLowerCase().trim();
+if (searchInput && searchResults) {
+    searchInput.addEventListener("input", function () {
+        const query = searchInput.value.toLowerCase().trim();
 
-    if (!query) {
-        searchResults.innerHTML = "";
-        searchResults.classList.remove("active");
-        return;
-    }
-
-    const combinedResults = [];
-
-    searchableElements.forEach((element) => {
-        if (
-            element.closest(".search-box-container") ||
-            element.closest("header") ||
-            element.closest("nav")
-        ) {
+        if (!query) {
+            searchResults.innerHTML = "";
+            searchResults.classList.remove("active");
             return;
         }
 
-        const text = element.textContent.trim().replace(/\s+/g, " ");
-        if (!text) return;
+        const combinedResults = [];
 
-        if (text.toLowerCase().includes(query)) {
-            if (!combinedResults.some((item) => item.element === element)) {
-                combinedResults.push({
-                    type: "local",
-                    element: element,
-                    title: text,
-                    badge: isHomePage() ? "Началната страница" : "Текущата страница"
-                });
-            }
-        }
-    });
-
-    combinedResults.sort((a, b) => {
-        const aIsHeading = /^H[1-6]$/.test(a.element.tagName) ? 0 : 1;
-        const bIsHeading = /^H[1-6]$/.test(b.element.tagName) ? 0 : 1;
-        return aIsHeading - bIsHeading;
-    });
-
-    const currentNormalizedPath = normalizePath(window.location.pathname);
-
-    sitePages.forEach((page) => {
-        const pageCleanPath = normalizePath(page.url.split("#")[0]);
-        const isSamePage = pageCleanPath === currentNormalizedPath;
-
-        const matchesTitle = page.title.toLowerCase().includes(query);
-        const matchesKeywords = page.keywords.some((kw) =>
-            kw.toLowerCase().includes(query)
-        );
-
-        if (matchesTitle || matchesKeywords) {
-            if (isSamePage && !page.url.includes("#") && combinedResults.length > 0) {
+        searchableElements.forEach((element) => {
+            if (
+                element.closest(".search-box-container") ||
+                element.closest("header") ||
+                element.closest("nav")
+            ) {
                 return;
             }
 
-            combinedResults.push({
-                type: "page",
-                url: page.url,
-                title: page.title,
-                badge: isSamePage ? "Началната страница" : "Страница"
-            });
-        }
-    });
+            const text = element.textContent.trim().replace(/\s+/g, " ");
+            if (!text) return;
 
-    const limitedResults = combinedResults.slice(0, 6);
-
-    if (limitedResults.length === 0) {
-        searchResults.innerHTML = `
-            <div class="search-no-results">
-                Няма намерени резултати
-            </div>
-        `;
-        searchResults.classList.add("active");
-        return;
-    }
-
-    searchResults.innerHTML = "";
-
-    limitedResults.forEach((item) => {
-        const resultElement = document.createElement("div");
-        resultElement.classList.add("search-result");
-
-        const shortTitle =
-            item.title.length > 75 ? item.title.slice(0, 75) + "…" : item.title;
-
-        resultElement.innerHTML = `
-            <div class="search-result-title">
-                ${highlightText(shortTitle, query)}
-            </div>
-            <small class="search-result-badge">${item.badge}</small>
-        `;
-
-        resultElement.addEventListener("click", function () {
-            searchResults.classList.remove("active");
-            searchInput.value = "";
-
-            if (item.type === "page") {
-                window.location.href = item.url;
-                return;
+            if (text.toLowerCase().includes(query)) {
+                if (!combinedResults.some((item) => item.element === element)) {
+                    combinedResults.push({
+                        type: "local",
+                        element: element,
+                        title: text,
+                        badge: isHomePage() ? "Началната страница" : "Текущата страница"
+                    });
+                }
             }
-
-            item.element.scrollIntoView({
-                behavior: "smooth",
-                block: "center"
-            });
-
-            item.element.classList.add("search-highlight");
-            setTimeout(() => {
-                item.element.classList.remove("search-highlight");
-            }, 2000);
         });
 
-        searchResults.appendChild(resultElement);
-    });
+        combinedResults.sort((a, b) => {
+            const aIsHeading = /^H[1-6]$/.test(a.element.tagName) ? 0 : 1;
+            const bIsHeading = /^H[1-6]$/.test(b.element.tagName) ? 0 : 1;
+            return aIsHeading - bIsHeading;
+        });
 
-    searchResults.classList.add("active");
-});
+        const currentNormalizedPath = normalizePath(window.location.pathname);
+
+        sitePages.forEach((page) => {
+            const pageCleanPath = normalizePath(page.url.split("#")[0]);
+            const isSamePage = pageCleanPath === currentNormalizedPath;
+
+            const matchesTitle = page.title.toLowerCase().includes(query);
+            const matchesKeywords = page.keywords.some((kw) =>
+                kw.toLowerCase().includes(query)
+            );
+
+            if (matchesTitle || matchesKeywords) {
+                if (isSamePage && !page.url.includes("#") && combinedResults.length > 0) {
+                    return;
+                }
+
+                combinedResults.push({
+                    type: "page",
+                    url: page.url,
+                    title: page.title,
+                    badge: isSamePage ? "Началната страница" : "Страница"
+                });
+            }
+        });
+
+        const limitedResults = combinedResults.slice(0, 6);
+
+        if (limitedResults.length === 0) {
+            searchResults.innerHTML = `
+                <div class="search-no-results">
+                    Няма намерени резултати
+                </div>
+            `;
+            searchResults.classList.add("active");
+            return;
+        }
+
+        searchResults.innerHTML = "";
+
+        limitedResults.forEach((item) => {
+            const resultElement = document.createElement("div");
+            resultElement.classList.add("search-result");
+
+            const shortTitle =
+                item.title.length > 75 ? item.title.slice(0, 75) + "…" : item.title;
+
+            resultElement.innerHTML = `
+                <div class="search-result-title">
+                    ${highlightText(shortTitle, query)}
+                </div>
+                <small class="search-result-badge">${item.badge}</small>
+            `;
+
+            resultElement.addEventListener("click", function () {
+                searchResults.classList.remove("active");
+                searchInput.value = "";
+
+                if (item.type === "page") {
+                    window.location.href = item.url;
+                    return;
+                }
+
+                item.element.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+                item.element.classList.add("search-highlight");
+                setTimeout(() => {
+                    item.element.classList.remove("search-highlight");
+                }, 2000);
+            });
+
+            searchResults.appendChild(resultElement);
+        });
+
+        searchResults.classList.add("active");
+    });
+}
 
 function highlightText(text, query) {
     const regex = new RegExp("(" + escapeRegExp(query) + ")", "gi");
@@ -236,16 +284,20 @@ function escapeRegExp(text) {
     return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-searchForm.addEventListener("submit", function (event) {
-    event.preventDefault();
-    const firstResult = searchResults.querySelector(".search-result");
-    if (firstResult) {
-        firstResult.click();
-    }
-});
+if (searchForm && searchResults) {
+    searchForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const firstResult = searchResults.querySelector(".search-result");
+        if (firstResult) {
+            firstResult.click();
+        }
+    });
+}
 
 document.addEventListener("click", function (event) {
     if (
+        searchResults &&
+        searchForm &&
         !searchResults.contains(event.target) &&
         !searchForm.contains(event.target)
     ) {
@@ -443,25 +495,49 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 });
+
+/* --- Разделно появяване при скрол на „За нас“ --- */
 document.addEventListener("DOMContentLoaded", () => {
+    const aboutHead = document.querySelector(".js-about-head");
     const aboutItems = document.querySelectorAll("#about .about-image, #about .about-text");
-    if (!aboutItems.length) return;
 
-    const aboutObserver = new IntersectionObserver(
-        (entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("is-visible");
-                } else {
-                    entry.target.classList.remove("is-visible");
-                }
-            });
-        },
-        {
-            threshold: 0.20,
-            rootMargin: "0px 0px -40px 0px"
-        }
-    );
+    if (aboutHead) {
+        const headObserver = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                    } else {
+                        entry.target.classList.remove("is-visible");
+                    }
+                });
+            },
+            {
+                threshold: 0.1,
+                rootMargin: "0px 0px -10px 0px"
+            }
+        );
 
-    aboutItems.forEach((item) => aboutObserver.observe(item));
+        headObserver.observe(aboutHead);
+    }
+
+    if (aboutItems.length) {
+        const contentObserver = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                    } else {
+                        entry.target.classList.remove("is-visible");
+                    }
+                });
+            },
+            {
+                threshold: 0.45,
+                rootMargin: "0px 0px -90px 0px"
+            }
+        );
+
+        aboutItems.forEach((item) => contentObserver.observe(item));
+    }
 });

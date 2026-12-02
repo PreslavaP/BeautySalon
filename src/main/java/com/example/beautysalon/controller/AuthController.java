@@ -23,6 +23,11 @@ public class AuthController {
         return "index";
     }
 
+    @GetMapping("/gallery")
+    public String showGalleryPage() {
+        return "gallery";
+    }
+
     @GetMapping("/products")
     public String showProductsPage() {
         return "products";

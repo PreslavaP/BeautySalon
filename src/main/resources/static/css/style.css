@@ -10,12 +10,12 @@
 @import url('index/about.css');
 @import url('index/services.css');
 @import url('index/prices.css');
-@import url('index/gallery.css');
 @import url('index/reviews.css');
 @import url('index/partners.css');
 
-/* --- 3. ПРОДУКТИ, ЕКИП И ОБУЧЕНИЯ --- */
+/* --- 3. ПРОДУКТИ, ГАЛЕРИЯ, ЕКИП И ОБУЧЕНИЯ --- */
 @import url('products.css');
+@import url('gallery.css');
 @import url('team.css');
 @import url('trainings.css');
 
