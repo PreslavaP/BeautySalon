@@ -728,48 +728,72 @@ document.addEventListener('DOMContentLoaded', () => {
     const descImg = document.getElementById('desc-procedure-img');
     const btnBack = document.getElementById('btn-back-to-prices');
 
-    // Мести текста на натиснатата категория от УСЛУГИ към банера на категорията в ЦЕНОРАЗПИС
-function animateClickedCategoryToPrices(clickedCell, categoryLabel) {
-        if (!clickedCell || !categoryBannerTitle) return;
+    function animateClickedCategoryToPrices(clickedCell, categoryLabel) {
+        if (!clickedCell || !categoryBannerTitle) {
+            pricesSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+        }
+
+        document.querySelectorAll('.flying-category-title').forEach(el => el.remove());
 
         const startRect = clickedCell.getBoundingClientRect();
+        const startScrollY = window.scrollY;
 
-        // Създаваме летящия текст точно върху натиснатата категория
         const flyer = document.createElement('div');
         flyer.className = 'flying-category-title';
         flyer.textContent = categoryLabel;
-        flyer.style.left = `${startRect.left}px`;
-        flyer.style.top = `${startRect.top + (startRect.height / 2) - 14}px`;
-        flyer.style.transform = 'translate(0px, 0px)';
         document.body.appendChild(flyer);
 
+        const flyerW = flyer.offsetWidth;
+        const flyerH = flyer.offsetHeight;
+
+        const sectionTopDoc = pricesSection.getBoundingClientRect().top + startScrollY;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const endScrollY = Math.min(
+            maxScroll,
+            Math.max(0, sectionTopDoc - (window.innerHeight - pricesSection.offsetHeight) / 2)
+        );
+
+        const bannerRect = categoryBannerTitle.getBoundingClientRect();
+        const bannerCenterXView = bannerRect.left + bannerRect.width / 2;
+        const bannerCenterYDoc = bannerRect.top + startScrollY + bannerRect.height / 2;
+        const endX = bannerCenterXView - flyerW / 2;
+        const endY = bannerCenterYDoc - endScrollY - flyerH / 2;
+
+        const startX = startRect.left;
+        const startY = startRect.top + startRect.height / 2 - flyerH / 2;
+
+        categoryBannerTitle.style.transition = 'opacity 0.3s ease';
         categoryBannerTitle.style.opacity = '0';
 
-        // Изчисляваме къде ще бъде целевото заглавие след плавния скрол към #prices
-        const sectionTopDoc = pricesSection.getBoundingClientRect().top + window.scrollY;
-        const targetScrollY = Math.max(0, sectionTopDoc - (window.innerHeight - pricesSection.offsetHeight) / 2);
-        const bannerRect = categoryBannerTitle.getBoundingClientRect();
-        const bannerTopDoc = bannerRect.top + window.scrollY;
+        const DURATION = 1200;
+        const startTime = performance.now();
+        const easeInOut = t => (t < 0.5)
+            ? 4 * t * t * t
+            : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
-        const futureBannerLeft = bannerRect.left + (bannerRect.width / 2);
-        const futureBannerTop = bannerTopDoc - targetScrollY + (bannerRect.height / 2);
+        function frame(now) {
+            const progress = Math.min(1, (now - startTime) / DURATION);
+            const eased = easeInOut(progress);
 
-        const flyerStartLeft = parseFloat(flyer.style.left);
-        const flyerStartTop = parseFloat(flyer.style.top);
-
-        requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-                const flyerRectNow = flyer.getBoundingClientRect();
-                const dx = futureBannerLeft - (flyerStartLeft + flyerRectNow.width / 2);
-                const dy = futureBannerTop - (flyerStartTop + flyerRectNow.height / 2);
-                flyer.style.transform = `translate(${dx}px, ${dy}px)`;
+            window.scrollTo({
+                top: startScrollY + (endScrollY - startScrollY) * eased,
+                behavior: 'instant'
             });
-        });
+            const x = startX + (endX - startX) * eased;
+            const y = startY + (endY - startY) * eased;
+            flyer.style.transform = `translate(${x}px, ${y}px)`;
 
-        setTimeout(() => {
-            categoryBannerTitle.style.opacity = '1';
-            flyer.remove();
-        }, 820);
+            if (progress < 1) {
+                requestAnimationFrame(frame);
+            } else {
+                categoryBannerTitle.style.opacity = '1';
+                flyer.style.opacity = '0';
+                setTimeout(() => flyer.remove(), 350);
+            }
+        }
+
+        requestAnimationFrame(frame);
     }
 
     document.querySelectorAll('.category-row').forEach(row => {
@@ -812,7 +836,6 @@ function animateClickedCategoryToPrices(clickedCell, categoryLabel) {
             });
 
             pricesSection.classList.remove('hidden-section');
-            pricesSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
             animateClickedCategoryToPrices(clickedCell, categoryData.title);
         });
     });

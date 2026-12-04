@@ -281,9 +281,33 @@ div[id].about-head {
         object-position: bottom;
     }
 
-    /* Услуги */
+    /* Услуги + плавно преливане към Ценоразпис */
     .services-section {
-        padding: 60px 16px;
+        padding: 50px 16px 130px !important;
+        min-height: 100dvh;
+        box-sizing: border-box;
+    }
+
+    .services-section::after {
+        height: 180px !important;
+        background: linear-gradient(to bottom, rgba(13, 6, 4, 0) 0%, rgba(13, 6, 4, 0.88) 70%, #0d0604 100%) !important;
+    }
+
+    .services-section .title-services-section,
+    .services-section .section-subtitle {
+        text-align: center !important;
+        padding-right: 0 !important;
+    }
+
+    .services-table-wrapper {
+        align-items: center !important;
+        width: 100% !important;
+    }
+
+    .services-table {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
     }
 
     .services-grid {
@@ -296,61 +320,42 @@ div[id].about-head {
         padding: 28px 20px;
     }
 
-    /* Ценоразпис */
+    /* Ценоразпис и Описание на мобилен — без излизане извън екрана */
     .prices-section {
-        margin-top: 44px;
-        padding: 32px 10px 50px;
-        height: auto;
-        min-height: auto;
-        overflow: visible;
+        margin-top: -110px !important;
+        padding: 120px 10px 36px !important;
+        height: auto !important;
+        min-height: 100dvh !important;
+        overflow-x: hidden !important;
+        overflow-y: auto;
+        box-sizing: border-box !important;
     }
 
     .prices-section .title-prices-section,
     .prices-section .section-subtitle {
         text-align: center !important;
         color: #ffffff !important;
-        padding-right: 0;
+        padding-right: 0 !important;
     }
 
-    .table-container {
-        align-items: center;
-        width: 100%;
-        margin-top: 16px;
-        overflow: visible;
+    .price-flip-scene {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        height: 68dvh !important;
+        min-height: 460px !important;
+        box-sizing: border-box !important;
     }
 
     .price-table {
         width: 100% !important;
         min-width: 0 !important;
         max-width: 100% !important;
-        max-height: none !important;
-        height: auto !important;
-        display: table !important;
-        table-layout: fixed !important;
-        overflow: hidden !important;
-        border-radius: 14px;
-    }
-
-    .price-table thead {
-        display: table-header-group !important;
-        width: 100%;
-    }
-
-    .price-table tbody {
-        display: table-row-group !important;
-        max-height: none !important;
-        overflow: visible !important;
-        width: 100%;
-    }
-
-    .price-table tbody tr {
-        display: table-row !important;
-        width: 100%;
     }
 
     .price-table th:nth-child(1),
     .price-table td:nth-child(1) {
-        width: 42% !important;
+        width: 46% !important;
         text-align: left !important;
     }
 
@@ -362,17 +367,17 @@ div[id].about-head {
 
     .price-table th:nth-child(3),
     .price-table td:nth-child(3) {
-        width: 27% !important;
+        width: 23% !important;
         text-align: center !important;
     }
 
     .price-table th,
     .price-table td {
-        padding: 10px 5px !important;
+        padding: 9px 6px !important;
         font-size: 0.72rem !important;
-        line-height: 1.35 !important;
-        overflow-wrap: break-word !important;
-        word-break: break-word !important;
+        line-height: 1.3 !important;
+        overflow-wrap: anywhere !important;
+        word-break: normal !important;
         box-sizing: border-box !important;
     }
 
@@ -383,17 +388,51 @@ div[id].about-head {
 
     .price-table .price-val {
         white-space: normal !important;
-        overflow-wrap: break-word !important;
-        word-break: break-word !important;
+        overflow-wrap: anywhere !important;
         text-align: center !important;
         font-size: 0.7rem !important;
     }
 
-    .table-container p {
+    .price-note {
         text-align: center !important;
-        padding-right: 0;
-        margin-top: 14px;
-        font-size: 12px;
+        padding: 0 6px;
+        margin-top: 12px;
+        font-size: 11.5px;
+    }
+
+    /* Задната страна (Описание) на мобилен — една колона */
+    .price-desc-header {
+        padding: 12px 12px 12px 92px !important;
+    }
+
+    .price-desc-header h3 {
+        font-size: 0.95rem !important;
+    }
+
+    .price-btn-back {
+        left: 10px !important;
+        padding: 6px 12px !important;
+        font-size: 0.78rem !important;
+    }
+
+    .price-desc-grid {
+        grid-template-columns: 1fr !important;
+        overflow-y: auto !important;
+    }
+
+    .price-desc-text {
+        border-right: none !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
+        padding: 16px !important;
+        font-size: 0.9rem !important;
+    }
+
+    .price-desc-img {
+        padding: 14px !important;
+    }
+
+    .price-desc-img img {
+        max-height: 200px !important;
     }
 
     /* Галерия */
@@ -407,12 +446,12 @@ div[id].about-head {
         margin-top: 28px;
     }
 
-    .flip-card {
+    .gallery-flip-card {
         height: 220px;
     }
 
-    .flip-card:active .flip-card-inner,
-    .flip-card:focus-within .flip-card-inner {
+    .gallery-flip-card:active .gallery-flip-inner,
+    .gallery-flip-card:focus-within .gallery-flip-inner {
         transform: rotateY(180deg);
     }
 
