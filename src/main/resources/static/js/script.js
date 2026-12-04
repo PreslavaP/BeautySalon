@@ -541,3 +541,284 @@ document.addEventListener("DOMContentLoaded", () => {
         aboutItems.forEach((item) => contentObserver.observe(item));
     }
 });
+
+/* --- Функционалност за Ценоразпис + Описание на услугите --- */
+document.addEventListener('DOMContentLoaded', () => {
+    const servicesData = {
+        manicure: {
+            title: "МАНИКЮР И ПЕДИКЮР",
+            items: [
+                {
+                    name: "Класически маникюр",
+                    details: '<i class="fa-regular fa-clock"></i> 30 мин.',
+                    price: "20 €",
+                    description: "Нежна и прецизна грижа за естествените нокти – оформяне на нокътната плочка, обработка на кутикулите, подхранващо масло и хидратиращ крем за копринено меки ръце.",
+                    image: "/images/classic-manicure.jpg"
+                },
+                {
+                    name: "Маникюр с обикновен лак",
+                    details: '<i class="fa-regular fa-clock"></i> 30 мин.',
+                    price: "20 €",
+                    description: "Класически маникюр, завършен с нанасяне на висококачествен обикновен лак в цвят по Ваш избор и топ покритие за блясък.",
+                    image: "/images/regular-polish.jpg"
+                },
+                {
+                    name: "Маникюр с гел лак",
+                    details: '<i class="fa-regular fa-clock"></i> 1 час',
+                    price: "25 €",
+                    description: "Дълготраен блясък и безупречен цвят до 4 седмици без обелване. Включва прецизно почистване на кутикулите и изравняване.",
+                    image: "/images/gel-polish.jpg"
+                },
+                {
+                    name: "Маникюр с укрепване с каучукова база и гел лак",
+                    details: '<i class="fa-regular fa-clock"></i> 1 час',
+                    price: "30 €",
+                    description: "Идеален избор за тънки и чупливи нокти. Каучуковата база създава перфектна архитектура и здравина на естествения нокът.",
+                    image: "/images/rubber-base.jpg"
+                },
+                {
+                    name: "Ноктопластика/Поддръжка с гел/акригел/акрил и гел лак върху естествен нокът",
+                    details: '<i class="fa-regular fa-clock"></i> 1:30 час',
+                    price: "40 €",
+                    description: "Укрепване или поддръжка с твърд материал (гел, акригел или акрил) за максимална издръжливост и елегантна форма.",
+                    image: "/images/gel-overlay.jpg"
+                },
+                {
+                    name: "Изграждане гел/акригел/акрил и гел лак",
+                    details: 'Размер S <i class="fa-regular fa-clock"></i> 2 часа',
+                    price: "45 €",
+                    noBorder: true,
+                    description: "Удължаване на ноктите с шаблони в къс, практичен размер S с избрана от Вас форма и цвят гел лак.",
+                    image: "/images/extensions-s.jpg"
+                },
+                {
+                    name: "Изграждане гел/акригел/акрил и гел лак",
+                    displayName: "Изграждане (Размер M)",
+                    repeatLabel: true,
+                    details: 'Размер M <i class="fa-regular fa-clock"></i> 2 часа',
+                    price: "50 €",
+                    noBorder: true,
+                    description: "Изграждане на нокти в средна дължина (Размер M) с прецизна архитектура и покритие с гел лак.",
+                    image: "/images/extensions-m.jpg"
+                },
+                {
+                    name: "Изграждане гел/акригел/акрил и гел лак",
+                    displayName: "Изграждане (Размер L)",
+                    repeatLabel: true,
+                    details: 'Размер L <i class="fa-regular fa-clock"></i> 2 часа',
+                    price: "55 €",
+                    noBorder: true,
+                    description: "Ефектна дължина (Размер L), изградена с висок клас материали за здравина и грациозна визия.",
+                    image: "/images/extensions-l.jpg"
+                },
+                {
+                    name: "Изграждане гел/акригел/акрил и гел лак",
+                    displayName: "Изграждане (Размер XL)",
+                    repeatLabel: true,
+                    details: 'Размер XL <i class="fa-regular fa-clock"></i> 2 часа',
+                    price: "60 €",
+                    description: "Екстра дълги нокти (Размер XL) с индивидуално оформяне и покритие с гел лак.",
+                    image: "/images/extensions-xl.jpg"
+                },
+                {
+                    name: "Ноктопластика/Изграждане с вграден дизайн",
+                    details: "Времетраенето варира",
+                    price: "Цената варира",
+                    description: "Уникален арт дизайн, вграден директно в архитектурата на нокътя – брокати, сухи цветя, фолио или аквариум ефект.",
+                    image: "/images/inlaid-design.jpg"
+                },
+                {
+                    name: "Поправка на нокът",
+                    details: '<i class="fa-regular fa-clock"></i> 15 мин.',
+                    price: "5 €",
+                    description: "Бързо възстановяване и изграждане на счупен или наранен нокът.",
+                    image: "/images/nail-repair.jpg"
+                },
+                {
+                    name: 'Декорация на нокът <br><small>(френски, омбре, детайлна рисунка, бърз салонен дизайн, камъни, релефна декорация, вградена декорация)</small>',
+                    displayName: "Декорация на нокът",
+                    details: "Калкулира се отделно!",
+                    price: "0.50 € - 5 €",
+                    description: "Ръчно рисувани декорации, класически или цветен френски, омбре преливки, инкрустация с кристали и релефни елементи.",
+                    image: "/images/nail-art.jpg"
+                },
+                {
+                    name: "Сваляне на материал, оформяне и комбиниран/апаратен маникюр",
+                    details: '<i class="fa-regular fa-clock"></i> 30 мин.',
+                    price: "20 €",
+                    description: "Щадящо сваляне на старото покритие, оформяне на свободния край и цялостна обработка на кутикулите.",
+                    image: "/images/removal.jpg"
+                },
+                {
+                    name: "Класически педикюр",
+                    details: '<i class="fa-regular fa-clock"></i> 1 час',
+                    price: "30 €",
+                    description: "Пълна грижа за ходилата и ноктите – обработка на пети и загрубяла кожа, оформяне на ноктите и релаксиращ масаж с подхранващ крем.",
+                    image: "/images/classic-pedicure.jpg"
+                },
+                {
+                    name: "Лакиране с гел лак (педикюр)",
+                    details: '<i class="fa-regular fa-clock"></i> 1 час',
+                    price: "30 €",
+                    description: "Оформяне на ноктите на краката, обработка на кутикулите и нанасяне на дълготраен гел лак.",
+                    image: "/images/gel-pedicure.jpg"
+                },
+                {
+                    name: "Лакиране с обикновен лак (педикюр)",
+                    details: '<i class="fa-regular fa-clock"></i> 1 час',
+                    price: "20 €",
+                    description: "Естетично оформяне на ноктите на краката и лакиране с класически лак.",
+                    image: "/images/regular-pedicure.jpg"
+                },
+                {
+                    name: "Педикюр",
+                    details: '<i class="fa-regular fa-clock"></i> 1 час',
+                    price: "45 €",
+                    description: "Цялостен естетически педикюр с обработка на ходилата и покритие с гел лак за перфектен завършек.",
+                    image: "/images/full-pedicure.jpg"
+                }
+            ]
+        },
+        cosmetics: {
+            title: "КОЗМЕТИЧНИ ПРОЦЕДУРИ",
+            items: [
+                {
+                    name: "Почистване на лице",
+                    details: '<i class="fa-regular fa-clock"></i> 1 час',
+                    price: "35 €",
+                    description: "Дълбоко почистване и освежаване на кожата на лицето, съобразено с Вашия тип кожа.",
+                    image: "/images/facial.jpg"
+                }
+            ]
+        },
+        other1: {
+            title: "ДРУГИ УСЛУГИ 1",
+            items: [
+                {
+                    name: "Примерна процедура 1",
+                    details: '<i class="fa-regular fa-clock"></i> 45 мин.',
+                    price: "25 €",
+                    description: "Описание на процедурата.",
+                    image: "/images/placeholder.png"
+                }
+            ]
+        },
+        other2: {
+            title: "ДРУГИ УСЛУГИ 2",
+            items: [
+                {
+                    name: "Примерна процедура 2",
+                    details: '<i class="fa-regular fa-clock"></i> 45 мин.',
+                    price: "30 €",
+                    description: "Описание на процедурата.",
+                    image: "/images/placeholder.png"
+                }
+            ]
+        }
+    };
+
+    const pricesSection = document.getElementById('prices');
+    const flipCard = document.getElementById('price-flip-card');
+    const sectionTitle = document.getElementById('dynamic-section-title');
+    const categoryBannerTitle = document.getElementById('selected-category-title');
+    const priceTableBody = document.getElementById('price-table-body');
+
+    const descTitle = document.getElementById('desc-procedure-title');
+    const descText = document.getElementById('desc-procedure-text');
+    const descImg = document.getElementById('desc-procedure-img');
+    const btnBack = document.getElementById('btn-back-to-prices');
+
+    // Мести текста на натиснатата категория от УСЛУГИ към банера на категорията в ЦЕНОРАЗПИС
+function animateClickedCategoryToPrices(clickedCell, categoryLabel) {
+        if (!clickedCell || !categoryBannerTitle) return;
+
+        const startRect = clickedCell.getBoundingClientRect();
+
+        // Създаваме летящия текст точно върху натиснатата категория
+        const flyer = document.createElement('div');
+        flyer.className = 'flying-category-title';
+        flyer.textContent = categoryLabel;
+        flyer.style.left = `${startRect.left}px`;
+        flyer.style.top = `${startRect.top + (startRect.height / 2) - 14}px`;
+        flyer.style.transform = 'translate(0px, 0px)';
+        document.body.appendChild(flyer);
+
+        categoryBannerTitle.style.opacity = '0';
+
+        // Изчисляваме къде ще бъде целевото заглавие след плавния скрол към #prices
+        const sectionTopDoc = pricesSection.getBoundingClientRect().top + window.scrollY;
+        const targetScrollY = Math.max(0, sectionTopDoc - (window.innerHeight - pricesSection.offsetHeight) / 2);
+        const bannerRect = categoryBannerTitle.getBoundingClientRect();
+        const bannerTopDoc = bannerRect.top + window.scrollY;
+
+        const futureBannerLeft = bannerRect.left + (bannerRect.width / 2);
+        const futureBannerTop = bannerTopDoc - targetScrollY + (bannerRect.height / 2);
+
+        const flyerStartLeft = parseFloat(flyer.style.left);
+        const flyerStartTop = parseFloat(flyer.style.top);
+
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                const flyerRectNow = flyer.getBoundingClientRect();
+                const dx = futureBannerLeft - (flyerStartLeft + flyerRectNow.width / 2);
+                const dy = futureBannerTop - (flyerStartTop + flyerRectNow.height / 2);
+                flyer.style.transform = `translate(${dx}px, ${dy}px)`;
+            });
+        });
+
+        setTimeout(() => {
+            categoryBannerTitle.style.opacity = '1';
+            flyer.remove();
+        }, 820);
+    }
+
+    document.querySelectorAll('.category-row').forEach(row => {
+        row.addEventListener('click', () => {
+            const categoryKey = row.getAttribute('data-category');
+            const categoryData = servicesData[categoryKey];
+            if (!categoryData) return;
+
+            const clickedCell = row.querySelector('td');
+
+            flipCard.classList.remove('is-flipped');
+            sectionTitle.textContent = "ЦЕНОРАЗПИС";
+            categoryBannerTitle.textContent = categoryData.title;
+
+            priceTableBody.innerHTML = '';
+            categoryData.items.forEach(item => {
+                const tr = document.createElement('tr');
+                if (item.noBorder) {
+                    tr.style.borderBottom = 'none';
+                }
+
+                const firstColClass = item.repeatLabel ? 'class="repeat-label"' : '';
+                tr.innerHTML = `
+                    <td ${firstColClass}>${item.name}</td>
+                    <td>${item.details}</td>
+                    <td class="price-val">${item.price}</td>
+                `;
+
+                tr.addEventListener('click', () => {
+                    descTitle.textContent = item.displayName || item.name;
+                    descText.textContent = item.description;
+                    descImg.src = item.image;
+                    descImg.alt = item.displayName || item.name;
+
+                    sectionTitle.textContent = "ОПИСАНИЕ НА УСЛУГА";
+                    flipCard.classList.add('is-flipped');
+                });
+
+                priceTableBody.appendChild(tr);
+            });
+
+            pricesSection.classList.remove('hidden-section');
+            pricesSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            animateClickedCategoryToPrices(clickedCell, categoryData.title);
+        });
+    });
+
+    btnBack.addEventListener('click', () => {
+        flipCard.classList.remove('is-flipped');
+        sectionTitle.textContent = "ЦЕНОРАЗПИС";
+    });
+});

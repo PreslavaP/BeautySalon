@@ -1,21 +1,37 @@
-/* --- ЦЕНОРАЗПИС (PRICES) --- */
-.prices-section {
+/* --- 1. УСЛУГИ --- */
+.services-section {
+    position: relative;
     margin-top: 64px;
     height: 100vh;
     width: 100%;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), url('/images/background_prices.png');
+    background-color: #0d0604;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)), url('/images/background_prices.png');
     background-size: cover;
     background-position: center left;
     background-repeat: no-repeat;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 40px 5% 30px;
+    padding: 40px 5% 150px;
     box-sizing: border-box;
-    overflow: hidden;
 }
 
-.prices-section .title-prices-section {
+/* Плавно преливане само в долния край на секция Услуги към тъмнокафявото */
+.services-section::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 220px;
+    background: linear-gradient(to bottom, rgba(13, 6, 4, 0) 0%, rgba(13, 6, 4, 0.85) 70%, #0d0604 100%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.services-section .title-services-section {
+    position: relative;
+    z-index: 2;
     color: #ffffff;
     text-align: right;
     font-family: 'Impact', sans-serif;
@@ -24,34 +40,209 @@
     margin: 5px 0;
 }
 
-.prices-section .section-subtitle {
+.services-section .section-subtitle {
+    position: relative;
+    z-index: 2;
     color: #ffffff;
     text-align: right;
     padding-right: 20px;
     margin: 5px 0;
 }
 
-.table-container {
+.services-table-wrapper {
+    position: relative;
+    z-index: 2;
     display: flex;
     flex-direction: column;
     align-items: flex-end;
     width: 100%;
-    margin-top: 15px;
+    margin-top: 20px;
 }
 
-.price-table {
-    width: 60%;
-    min-width: 600px;
+.services-table {
+    width: 50%;
+    min-width: 450px;
     border-collapse: collapse;
-    background-color: rgba(15, 15, 15, 0.45);
+    background-color: rgba(15, 15, 15, 0.55);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     border: 1px solid rgba(255, 255, 255, 0.25);
     border-radius: 20px;
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+}
+
+.services-table th {
+    background-color: #26140C;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 16px 22px;
+    text-align: left;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+}
+
+.services-table td {
+    padding: 18px 22px;
+    color: #ffffff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.25s ease, padding-left 0.25s ease;
+}
+
+.services-table tr:last-child td {
+    border-bottom: none;
+}
+
+.services-table td:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+    padding-left: 28px;
+}
+
+/* --- 2 & 3. ЦЕНОРАЗПИС И ОПИСАНИЕ --- */
+.prices-section {
+    position: relative;
+    z-index: 3;
+    margin-top: -130px;
+    height: 100vh;
+    width: 100%;
+    background: linear-gradient(to bottom, #0d0604 0%, #1c0f0a 22%, #180c08 80%, #0d0604 100%);
     display: flex;
     flex-direction: column;
-    max-height: 55vh;
+    justify-content: space-between;
+    align-items: center;
+    padding: 32px 4% 52px; /* <-- 52px отдолу дава повече отстояние от края на секцията */
+    box-sizing: border-box;
+}
+
+.hidden-section {
+    display: none !important;
+}
+
+.prices-section .title-prices-section {
+    position: relative;
+    z-index: 2;
+    color: #ffffff;
+    text-align: center;
+    font-family: 'Impact', sans-serif;
+    font-size: 34px;
+    margin: 0;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+}
+
+.prices-section .section-subtitle {
+    position: relative;
+    z-index: 2;
+    color: #d6c7c1;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+/* Летящ текст на натиснатата категория (напр. МАНИКЮР И ПЕДИКЮР) */
+.flying-category-title {
+    position: fixed;
+    z-index: 9999;
+    margin: 0;
+    padding: 6px 14px;
+    color: #ffffff;
+    background-color: #26140C;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    pointer-events: none;
+    white-space: nowrap;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65);
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+}
+
+/* Карта за ценоразпис и описание на един екран */
+.price-flip-scene {
+    position: relative;
+    z-index: 2;
+    width: 72%;
+    min-width: 560px;
+    max-width: 1050px;
+    height: 62vh; /* <-- по-ниска с малко, за да се вижда и бележката отдолу на същия екран */
+    min-height: 430px;
+    max-height: 640px;
+    perspective: 1600px;
+    flex-shrink: 0;
+}
+
+.price-flip-card {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);
+    transform-style: preserve-3d;
+}
+
+.price-flip-card.is-flipped {
+    transform: rotateY(180deg);
+}
+
+.price-flip-face {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.price-flip-back {
+    transform: rotateY(180deg);
+}
+
+.price-table-box {
+    width: 100%;
+    height: 100%;
+    background-color: rgba(28, 15, 10, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 20px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.85);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.price-category-banner {
+    background-color: #1a0d08;
+    padding: 12px 20px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    flex-shrink: 0;
+}
+
+.price-category-banner p {
+    margin: 0;
+    color: #e6d2c8;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.price-table {
+    width: 100%;
+    border-collapse: collapse;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
     overflow: hidden;
 }
 
@@ -66,49 +257,40 @@
     background-color: #26140C;
     color: #ffffff;
     font-weight: 600;
-    padding: 14px 18px;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.2);
-    font-size: 0.9rem;
+    padding: 13px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: 0.92rem;
     letter-spacing: 1px;
 }
 
-.price-table th:nth-child(1),
-.price-table td:nth-child(1) {
-    width: 45%;
-    text-align: left;
-}
-
-.price-table th:nth-child(2),
-.price-table td:nth-child(2) {
-    width: 30%;
-    text-align: left;
-}
-
-.price-table th:nth-child(3),
-.price-table td:nth-child(3) {
-    width: 25%;
-    text-align: center;
-}
+.price-table th:nth-child(1), .price-table td:nth-child(1) { width: 50%; text-align: left; }
+.price-table th:nth-child(2), .price-table td:nth-child(2) { width: 30%; text-align: left; }
+.price-table th:nth-child(3), .price-table td:nth-child(3) { width: 20%; text-align: center; }
 
 .price-table tbody {
     display: block;
+    overflow-x: hidden;
     overflow-y: auto;
     width: 100%;
-    max-height: calc(55vh - 55px);
+    flex: 1;
+    min-height: 0;
 }
 
 .price-table tbody tr {
     display: table;
     width: 100%;
     table-layout: fixed;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
 }
 
 .price-table td {
-    padding: 12px 18px;
-    color: #e0e0e0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    font-size: 0.9rem;
+    padding: 11px 20px;
+    color: #e6dedb;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.92rem;
     vertical-align: middle;
+    overflow-wrap: break-word;
 }
 
 .price-table td.repeat-label {
@@ -119,19 +301,101 @@
 .price-table .price-val {
     font-weight: bold;
     color: #ffffff;
-    text-align: center;
     white-space: nowrap;
 }
 
-.price-table tr:hover td {
-    background-color: rgba(255, 255, 255, 0.08);
+.price-table tbody tr:hover td {
+    background-color: rgba(255, 255, 255, 0.1);
     color: #ffffff;
 }
 
-.table-container p {
-    color: #cccccc !important;
-    text-align: right !important;
-    padding-right: 10px;
+.price-note {
+    position: relative;
+    z-index: 2;
+    color: #b5a39c;
+    text-align: center;
+    font-size: 12.5px;
+    font-style: italic;
     margin-top: 10px;
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+    flex-shrink: 0;
+}
+
+/* --- ЗАДНА СТРАНА: ОПИСАНИЕ НА УСЛУГА --- */
+.price-desc-header {
+    background-color: #26140C;
+    padding: 16px 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.price-desc-header h3 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 1.2rem;
+    letter-spacing: 0.8px;
+    text-align: center;
+}
+
+.price-btn-back {
+    position: absolute;
+    left: 20px;
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 30px;
+    padding: 8px 16px;
+    font-size: 0.88rem;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.25s ease;
+}
+
+.price-btn-back:hover {
+    background-color: #ffffff;
+    color: #26140C;
+}
+
+.price-desc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.price-desc-text {
+    padding: 28px;
+    border-right: 1px solid rgba(255, 255, 255, 0.15);
+    color: #f0e8e4;
+    font-size: 1rem;
+    line-height: 1.7;
+    overflow-y: auto;
+    display: flex;
+    align-items: center;
+}
+
+.price-desc-img {
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+}
+
+.price-desc-img img {
+    width: 100%;
+    height: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
 }
