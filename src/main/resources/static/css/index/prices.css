@@ -162,14 +162,31 @@
     border-radius: 10px;
     font-family: 'Montserrat', sans-serif;
     font-weight: 700;
-    font-size: 0.95rem;
-    letter-spacing: 1.2px;
+    font-size: 1rem;          /* същото като банера, за да няма скок при заместването */
+    letter-spacing: 1.5px;    /* същото като банера */
     text-transform: uppercase;
     pointer-events: none;
     white-space: nowrap;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65);
     will-change: transform;
-    transition: opacity 0.3s ease;
+    transition: background-color 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+/* След кацане кутийката се стопява и остава само текстът */
+.flying-category-title.is-landed {
+    background-color: transparent;
+    border-color: transparent;
+    box-shadow: none;
+}
+
+/* Секция ЦЕНОРАЗПИС: фонът е тъмен, а съдържанието се появява плавно след като думата кацне */
+.prices-section > * {
+    transition: opacity 0.9s ease;
+}
+
+.prices-section.is-preparing > * {
+    opacity: 0;
+    transition: none;
 }
 
 .price-flip-scene {
@@ -404,4 +421,65 @@
     object-fit: cover;
     border-radius: 14px;
     border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+
+/* =====================================================
+   СЕКЦИЯ "УСЛУГИ" КАТО ПОСЛЕДЕН КАДЪР НА СКРОЛ ЕФЕКТА
+   (компютър и телефон; стойностите --svc-* идват от script.js)
+   ===================================================== */
+.story .services-section {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    margin: 0;
+    height: 100%;
+    background-image: none;
+    background-color: transparent;
+    pointer-events: none; /* таблицата не се натиска, докато не се покаже */
+}
+
+.story.is-ui-on .services-section {
+    pointer-events: auto;
+}
+
+/* Снимката с лицето е отделен слой, за да се върти сама (без таблицата) */
+.story .services-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-color: #0d0604;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)), url('/images/background_prices.png');
+    background-size: cover;
+    background-position: center left;
+    background-repeat: no-repeat;
+    opacity: var(--svc-bg-o, 0);
+    transform: perspective(1400px) rotateY(var(--svc-rot, -50deg)) scale(var(--svc-scale, 1.1));
+    will-change: transform, opacity;
+}
+
+/* Преливането към тъмното най-долу се появява заедно със снимката */
+.story .services-section::after {
+    opacity: var(--svc-bg-o, 0);
+}
+
+/* Заглавие и таблица се появяват накрая */
+.story .services-section .title-services-section,
+.story .services-section .section-subtitle,
+.story .services-section .services-table-wrapper {
+    opacity: var(--svc-ui, 0);
+    transform: translateY(calc((1 - var(--svc-ui, 0)) * 30px));
+}
+
+/* Телефон: таблицата да се събира на екрана */
+@media (max-width: 768px) {
+    .story .services-section {
+        padding: 70px 16px 120px;
+    }
+
+    .story .services-table {
+        width: 100%;
+        min-width: 0;
+    }
 }

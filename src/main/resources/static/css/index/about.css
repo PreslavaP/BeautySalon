@@ -92,22 +92,135 @@
     line-height: 0.8;
 }
 
-#about .about-image {
+.about-section .about-image {
     opacity: 0;
     transform: translateY(20px);
     transition: opacity 0.9s ease-out, transform 0.9s ease-out;
     will-change: opacity, transform;
 }
 
-#about .about-text {
+.about-section .about-text {
     opacity: 0;
     transform: translateY(20px);
     transition: opacity 0.9s ease-out 0.15s, transform 0.9s ease-out 0.15s;
     will-change: opacity, transform;
 }
 
-#about .about-image.is-visible,
-#about .about-text.is-visible {
+.about-section .about-image.is-visible,
+.about-section .about-text.is-visible {
     opacity: 1;
     transform: translateY(0);
+}
+
+
+/* =====================================================
+   ЕФЕКТ ПРИ СКРОЛ: ЗА НАС → УСЛУГИ (компютър и телефон)
+   ===================================================== */
+.story {
+    position: relative;
+    height: 500vh; /* колко дълго се скролира ефектът (по-голямо число = по-бавно) */
+}
+
+/* Невидими "котви" за връзките #about и #services от менюто */
+.story-anchor {
+    position: absolute;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+    visibility: hidden;
+}
+
+.story-anchor-about {
+    top: 0;
+}
+
+.story-anchor-services {
+    top: calc(100% - 100vh);
+}
+
+/* "Сцената" остава залепена на екрана, докато скролираш през .story */
+.story-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+/* Слой "За нас" - фонът му се затъмнява от скрипта */
+.story-about {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background-color: var(--about-bg, #ffffff);
+}
+
+.story .about-section {
+    overflow: visible; /* за да не се реже снимката при увеличаване */
+}
+
+.story .about-image img {
+    transform-origin: 37% 31%; /* точката на лицето в снимката - към нея се увеличава */
+    will-change: transform, opacity;
+}
+
+/* --- Телефон: текстът е отгоре, снимката отдолу, всичко се събира на един екран --- */
+@media (max-width: 768px) {
+    .story {
+        height: 450vh;
+    }
+
+    .story-about {
+        display: flex;
+        flex-direction: column;
+        padding-top: 64px; /* място за горната лента */
+        box-sizing: border-box;
+    }
+
+    .story .about-head {
+        flex-shrink: 0;
+        margin-top: 8px;
+        padding: 0 16px;
+    }
+
+    .story .about-section {
+        flex: 1;
+        min-height: 0;
+        height: auto;
+        margin-top: 6px;
+        padding: 0;
+    }
+
+    .story .about-container {
+        height: 100%;
+        justify-content: flex-start;
+        gap: 12px;
+        padding: 0 20px;
+    }
+
+    .story .about-text {
+        flex-shrink: 0;
+    }
+
+    .story .about-text p {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .story .about-image {
+        flex: 1;
+        min-height: 0;
+        width: 100%;
+        justify-content: center;
+        align-items: flex-end;
+    }
+
+    .story .about-image img {
+        height: 100%;
+        max-height: 100%;
+        width: auto;
+        max-width: 85%;
+        border-radius: 0;
+    }
 }

@@ -4,9 +4,30 @@
     min-height: 150vh;
     background-color: #26140C;
     color: #ffffff;
-    padding: 80px 8% 30px 8%;
+    padding: 180px 8% 30px 8%; /* 180px горе: първите 160px са плавният преход от бялото на Брандовете */
     box-sizing: border-box;
     margin: 0;
+    position: relative;
+}
+
+/* Плавен преход от бялото на секция Брандове към тъмнокафявия футър (без рязък ръб) */
+.contacts-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 160px;
+    background: linear-gradient(
+        to bottom,
+        #ffffff 0%,
+        rgb(222, 220, 219) 15%,
+        rgb(179, 173, 170) 35%,
+        rgb(125, 114, 109) 60%,
+        rgb(77, 62, 56) 82%,
+        #26140C 100%
+    );
+    pointer-events: none;
 }
 
  .contacts-container {

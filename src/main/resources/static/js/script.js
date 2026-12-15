@@ -499,7 +499,7 @@ document.addEventListener("DOMContentLoaded", function () {
 /* --- Разделно появяване при скрол на „За нас“ --- */
 document.addEventListener("DOMContentLoaded", () => {
     const aboutHead = document.querySelector(".js-about-head");
-    const aboutItems = document.querySelectorAll("#about .about-image, #about .about-text");
+    const aboutItems = document.querySelectorAll(".about-section .about-image, .about-section .about-text");
 
     if (aboutHead) {
         const headObserver = new IntersectionObserver(
@@ -728,12 +728,22 @@ document.addEventListener('DOMContentLoaded', () => {
     const descImg = document.getElementById('desc-procedure-img');
     const btnBack = document.getElementById('btn-back-to-prices');
 
+    // Мести текста на натиснатата категория към банера в ЦЕНОРАЗПИС.
+    // Страницата се скролира с ръчна анимация, синхронизирана с думата.
+    // Секция ЦЕНОРАЗПИС остава тъмна и празна, докато думата не кацне,
+    // и чак тогава се появява плавно.
+    let flightId = 0;
+
     function animateClickedCategoryToPrices(clickedCell, categoryLabel) {
         if (!clickedCell || !categoryBannerTitle) {
+            pricesSection.classList.remove('is-preparing');
             pricesSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
             return;
         }
 
+        const myFlight = ++flightId;  // ако се натисне друга категория, старата анимация спира
+
+        // Ако има предишна анимация, я махаме
         document.querySelectorAll('.flying-category-title').forEach(el => el.remove());
 
         const startRect = clickedCell.getBoundingClientRect();
@@ -747,6 +757,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const flyerW = flyer.offsetWidth;
         const flyerH = flyer.offsetHeight;
 
+        // Къде ще е скролът накрая (секцията ценоразпис в средата на екрана)
         const sectionTopDoc = pricesSection.getBoundingClientRect().top + startScrollY;
         const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
         const endScrollY = Math.min(
@@ -754,6 +765,7 @@ document.addEventListener('DOMContentLoaded', () => {
             Math.max(0, sectionTopDoc - (window.innerHeight - pricesSection.offsetHeight) / 2)
         );
 
+        // Къде е банерът на екрана, когато скролът стигне края
         const bannerRect = categoryBannerTitle.getBoundingClientRect();
         const bannerCenterXView = bannerRect.left + bannerRect.width / 2;
         const bannerCenterYDoc = bannerRect.top + startScrollY + bannerRect.height / 2;
@@ -763,19 +775,24 @@ document.addEventListener('DOMContentLoaded', () => {
         const startX = startRect.left;
         const startY = startRect.top + startRect.height / 2 - flyerH / 2;
 
-        categoryBannerTitle.style.transition = 'opacity 0.3s ease';
+        // Истинският банер е скрит, докато летящият текст го замества
+        categoryBannerTitle.style.transition = 'none';
         categoryBannerTitle.style.opacity = '0';
 
         const DURATION = 1200;
+        const FADE_IN = 900;  // колко се появява секцията след кацането (трябва да е като в prices.css)
         const startTime = performance.now();
         const easeInOut = t => (t < 0.5)
             ? 4 * t * t * t
             : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
         function frame(now) {
+            if (myFlight !== flightId) return;
+
             const progress = Math.min(1, (now - startTime) / DURATION);
             const eased = easeInOut(progress);
 
+            // Страницата и думата използват ЕДНО И СЪЩО движение
             window.scrollTo({
                 top: startScrollY + (endScrollY - startScrollY) * eased,
                 behavior: 'instant'
@@ -786,11 +803,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (progress < 1) {
                 requestAnimationFrame(frame);
-            } else {
-                categoryBannerTitle.style.opacity = '1';
-                flyer.style.opacity = '0';
-                setTimeout(() => flyer.remove(), 350);
+                return;
             }
+
+            // Думата е кацнала: секцията плавно се появява около нея
+            pricesSection.classList.remove('is-preparing');
+            flyer.classList.add('is-landed');  // кутийката на думата се стопява, остава само текстът
+
+            // Когато секцията се е появила напълно, истинският банер заема мястото на летящия текст
+            setTimeout(() => {
+                if (myFlight !== flightId) return;
+                categoryBannerTitle.style.opacity = '1';
+                flyer.remove();
+            }, FADE_IN + 50);
         }
 
         requestAnimationFrame(frame);
@@ -835,6 +860,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 priceTableBody.appendChild(tr);
             });
 
+            pricesSection.classList.add('is-preparing');   // секцията е тъмна и празна, докато думата лети
             pricesSection.classList.remove('hidden-section');
             animateClickedCategoryToPrices(clickedCell, categoryData.title);
         });
@@ -843,5 +869,177 @@ document.addEventListener('DOMContentLoaded', () => {
     btnBack.addEventListener('click', () => {
         flipCard.classList.remove('is-flipped');
         sectionTitle.textContent = "ЦЕНОРАЗПИС";
+    });
+});
+
+/* --- Ефект при скрол: ЗА НАС → УСЛУГИ (приближаване, завъртане, преливане; компютър и телефон) --- */
+document.addEventListener('DOMContentLoaded', () => {
+    const story = document.getElementById('story');
+    if (!story) return;
+
+    const stage = story.querySelector('.story-stage');
+    const aboutLayer = story.querySelector('.story-about');
+    const aboutImg = story.querySelector('.about-image img');
+    const aboutHead = story.querySelector('.about-head');
+    const aboutText = story.querySelector('.about-text');
+    if (!stage || !aboutLayer || !aboutImg) return;
+
+    // ---- Настройки (може да се променят) ----
+    const BG_FROM = [255, 255, 255];  // цвят на фона "За нас" (бяло)
+    const BG_TO = [13, 6, 4];         // цвят, към който се затъмнява (#0d0604, като Услуги)
+    const ZOOM_DESKTOP = 2.4;         // колко пъти се увеличава снимката на компютър
+    const ZOOM_MOBILE = 2.0;          // ... и на телефон
+    const FACE_X = 0.37;              // къде е лицето в снимката (37% отляво)
+    const FACE_Y = 0.31;              // ... и (31% отгоре)
+    const ABOUT_TURN = 55;            // на колко градуса се завърта снимката на жената
+    const SERVICES_ROT = -50;         // от колко градуса се завърта снимката на Услуги
+
+    // ---- Помощни функции ----
+    const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+    const seg = (p, a, b) => clamp((p - a) / (b - a));  // част от 0 до 1 между a и b
+    const ease = t => (t < 0.5) ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+    let dx = 0;
+    let dy = 0;
+    let needsMeasure = true;
+    let ticking = false;
+
+    // Колко трябва да се премести лицето, за да е в центъра на екрана
+    function measure() {
+        aboutImg.style.transform = 'none';
+        const s = stage.getBoundingClientRect();
+        const r = aboutImg.getBoundingClientRect();
+        const faceX = r.left - s.left + r.width * FACE_X;
+        const faceY = r.top - s.top + r.height * FACE_Y;
+        dx = s.width / 2 - faceX;
+        dy = s.height * 0.42 - faceY;
+    }
+
+    function update() {
+        ticking = false;
+
+        if (needsMeasure) {
+            measure();
+            needsMeasure = false;
+        }
+
+        const total = story.offsetHeight - window.innerHeight;
+        const p = clamp(-story.getBoundingClientRect().top / total);  // 0 → 1 по целия ефект
+        const zoomMax = window.innerWidth <= 768 ? ZOOM_MOBILE : ZOOM_DESKTOP;
+
+        // Фази
+        const zoom = ease(seg(p, 0.08, 0.50));    // приближаване + затъмняване на фона
+        const turn = seg(p, 0.36, 0.80);          // завъртане + преливане
+        const ui = ease(seg(p, 0.76, 0.95));      // появяване на таблицата
+        const textFade = 1 - seg(p, 0.08, 0.22);  // текстът избледнява в началото
+
+        // 1) Фонът на "За нас" се затъмнява към тъмното на "Услуги"
+        const bg = BG_FROM.map((c, i) => Math.round(c + (BG_TO[i] - c) * zoom));
+        aboutLayer.style.setProperty('--about-bg', `rgb(${bg[0]}, ${bg[1]}, ${bg[2]})`);
+
+        // 2) Текст и заглавие избледняват
+        const fade = textFade >= 1 ? '' : `opacity(${textFade})`;
+        if (aboutHead) aboutHead.style.filter = fade;
+        if (aboutText) aboutText.style.filter = fade;
+
+        // 3) Снимката на жената: приближава се към центъра, после леко се завърта и избледнява
+        const scale = 1 + (zoomMax - 1) * zoom;
+        const angle = ease(seg(turn, 0, 0.7)) * ABOUT_TURN;
+        const imgOpacity = 1 - ease(seg(turn, 0.2, 0.75));
+        aboutImg.style.transform =
+            `perspective(1400px) translate(${dx * zoom}px, ${dy * zoom}px) scale(${scale}) rotateY(${angle}deg)`;
+        aboutImg.style.opacity = imgOpacity;
+
+        // 4) Снимката на Услуги идва от другата страна и се прелива (двете се застъпват, без тъмна "дупка")
+        const svcOpacity = ease(seg(turn, 0.1, 0.65));
+        const svcRot = SERVICES_ROT * (1 - ease(seg(turn, 0.1, 1)));
+        const svcScale = 1.1 - 0.1 * ease(seg(turn, 0.1, 1));
+        story.style.setProperty('--svc-bg-o', svcOpacity.toFixed(3));
+        story.style.setProperty('--svc-rot', `${svcRot.toFixed(2)}deg`);
+        story.style.setProperty('--svc-scale', svcScale.toFixed(4));
+
+        // 5) Заглавие и таблица на Услуги
+        story.style.setProperty('--svc-ui', ui.toFixed(3));
+        story.classList.toggle('is-ui-on', ui > 0.6);
+    }
+
+    function requestUpdate() {
+        if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(update);
+        }
+    }
+
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', () => { needsMeasure = true; requestUpdate(); });
+    window.addEventListener('orientationchange', () => { needsMeasure = true; requestUpdate(); });
+    window.addEventListener('load', () => { needsMeasure = true; requestUpdate(); });
+    aboutImg.addEventListener('load', () => { needsMeasure = true; requestUpdate(); });
+
+    requestUpdate();
+});
+
+/* --- Плавни преходи между секциите --- */
+document.addEventListener('DOMContentLoaded', () => {
+
+    // 1) Видеото в началото се стопява в бяло и бутонът избледнява, докато скролираш надолу
+    const hero = document.querySelector('.hero-section');
+    const heroWrapper = document.querySelector('.hero-wrapper');
+
+    if (hero) {
+        let heroTicking = false;
+        const clamp = (v) => Math.min(1, Math.max(0, v));
+
+        function updateHero() {
+            heroTicking = false;
+            const vh = window.innerHeight;
+            const y = window.scrollY;
+
+            // Стопяване на долния край (до 30% от височината на екрана)
+            const fade = clamp(y / (vh * 0.7)) * vh * 0.3;
+            hero.style.setProperty('--hero-fade', `${fade.toFixed(1)}px`);
+
+            // Бутонът "ЗАПАЗИ ЧАС" избледнява в началото на скрола
+            if (heroWrapper) {
+                heroWrapper.style.opacity = (1 - clamp(y / (vh * 0.35))).toFixed(3);
+            }
+        }
+
+        window.addEventListener('scroll', () => {
+            if (!heroTicking) {
+                heroTicking = true;
+                requestAnimationFrame(updateHero);
+            }
+        }, { passive: true });
+
+        updateHero();
+    }
+
+    // 2) Заглавия, отзиви, брандове и футър се появяват плавно (едно след друго)
+    const revealList = [
+        ['.reviews-section .title', 0],
+        ['.reviews-section .section-subtitle', 0.12],
+        ['.reviews-grid', 0.24],
+        ['.partners-section .title', 0],
+        ['.partners-slider', 0.15],
+        ['.contacts-container', 0],
+        ['.footer-bottom', 0.1]
+    ];
+
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                revealObserver.unobserve(entry.target); // появява се веднъж
+            }
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealList.forEach(([selector, delay]) => {
+        document.querySelectorAll(selector).forEach((el) => {
+            el.classList.add('reveal');
+            el.style.setProperty('--reveal-delay', `${delay}s`);
+            revealObserver.observe(el);
+        });
     });
 });

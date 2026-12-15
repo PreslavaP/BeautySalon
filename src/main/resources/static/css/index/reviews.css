@@ -1,9 +1,30 @@
 /* --- ОТЗИВИ (REVIEWS) --- */
 .reviews-section {
+    position: relative;
+    z-index: 4;
+    margin-top: -40px; /* застъпва долния тъмен край на предишната секция, за да няма бяла ивица между тях */
     background-color: #ffffff;
     overflow: hidden;
     width: 100%;
     padding: 50px 0;
+}
+
+/* Мек преход от тъмното на "Услуги"/"Ценоразпис" към бялото на отзивите (без видима линия) */
+.reviews-section::before {
+    content: "";
+    display: block;
+    height: 190px;
+    margin: -50px 0 -30px;
+    background: linear-gradient(
+        to bottom,
+        #0d0604 0%,
+        rgba(13, 6, 4, 0.85) 18%,
+        rgba(13, 6, 4, 0.55) 40%,
+        rgba(13, 6, 4, 0.25) 65%,
+        rgba(13, 6, 4, 0.07) 85%,
+        rgba(13, 6, 4, 0) 100%
+    );
+    pointer-events: none;
 }
 
 .reviews-grid {
